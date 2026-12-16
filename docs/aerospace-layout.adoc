@@ -10,7 +10,7 @@ include::util/man-attributes.adoc[]
 [verse]
 // tag::synopsis[]
 aerospace layout [-h|--help] [--window-id <window-id>|--window-id-native <window-id-native>|--workspace <workspace>]
-                 [--root] [--fail-if-noop]
+                 [--root] [--fail-if-noop] [--no-restore-size]
                  (<target-layout>)...
 aerospace layout [-h|--help] --for-next-detected-window (tiling|floating)
 
@@ -43,6 +43,10 @@ When you use this flag, `tiling` and `floating` become invalid values for `<targ
 --fail-if-noop::
 Exit with non-zero exit code if already in the requested layout.
 When you use this flag, the command permits only one `<target-layout>` argument.
+
+--no-restore-size::
+Make the window floating without giving it the size it had the last time it floated: it keeps the frame it had as a tile.
+Requires `floating` among the `<target-layout>` arguments.
 
 --for-next-detected-window::
 Don't change the layout of any currently existing window.

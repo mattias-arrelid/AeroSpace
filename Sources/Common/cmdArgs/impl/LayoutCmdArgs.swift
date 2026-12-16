@@ -10,6 +10,7 @@ public struct LayoutCmdArgs: CmdArgs {
             "--workspace": workspaceSubArgParser(),
             "--root": trueBoolFlag(\.root),
             "--fail-if-noop": trueBoolFlag(\.failIfNoop),
+            "--no-restore-size": trueBoolFlag(\.noRestoreSize),
             "--for-next-detected-window": trueBoolFlag(\.forNextDetectedWindow),
         ],
         posArgs: [newMandatoryPosArgParser(\.toggleBetween, parseToggleBetween, placeholder: LayoutDescription.unionLiteral)],
@@ -38,10 +39,13 @@ public struct LayoutCmdArgs: CmdArgs {
 
     public var root: Bool = false
     public var failIfNoop: Bool = false
+    /// Float the window without giving it the size it last had while floating
+    public var noRestoreSize: Bool = false
     public var forNextDetectedWindow: Bool = false
 }
 
 public let layoutCommandRootFlagIncompatibilityMsg = "layout command: --root and tiling|floating are incompatible"
+public let layoutCommandNoRestoreSizeRequiresFloatingMsg = "layout command: --no-restore-size requires 'floating' <target-layout>"
 public let layoutCommandForNextDetectedWindowFlagIncompatibilityMsg =
     "layout command: --for-next-detected-window allows only one tiling|floating <target-layout> argument"
 
@@ -71,6 +75,7 @@ func parseLayoutCmdArgs(_ args: StrArrSlice) -> ParsedCmd<LayoutCmdArgs> {
             check(!$0.toggleBetween.val.isEmpty)
             return $0
         }
+        .filter(layoutCommandNoRestoreSizeRequiresFloatingMsg) { !$0.noRestoreSize || $0.toggleBetween.val.contains(.floating) }
         .filter(layoutCommandRootFlagIncompatibilityMsg) { cmdArgs in
             !cmdArgs.root || cmdArgs.toggleBetween.val.allSatisfy {
                 switch $0 {
