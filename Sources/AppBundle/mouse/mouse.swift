@@ -5,6 +5,9 @@ import Common
 /// The window that another program moves or resizes on the user's behalf, between `grab-window on` and
 /// `grab-window off`. Its moves and resizes are handled like a drag with the mouse, button held or not
 @MainActor var grabbedWindowId: OpaqueWindowId? = nil
+/// `grab-window on --keep-size`: a drag of the grabbed window moves it within its row or column, every window
+/// keeping its size, instead of swapping it with the window under the pointer
+@MainActor var grabKeepsSize: Bool = false
 /// `grab-window on --move|--resize`: the one kind of change of the grabbed window that is a drag. A program that
 /// only resizes the window knows that a move of it is none: the window sliding back into its tile after the
 /// previous drag, for example, which can't be told from a drag by its position

@@ -10,6 +10,7 @@ include::util/man-attributes.adoc[]
 [verse]
 // tag::synopsis[]
 aerospace grab-window [-h|--help] on [--window-id <window-id>] [--move|--resize]
+                                    [--keep-size]
 aerospace grab-window [-h|--help] off
 
 // end::synopsis[]
@@ -32,7 +33,7 @@ Without it, AeroSpace puts a tiling window back into its place as soon as such a
 
 * The window doesn't have to be focused
 * A move swaps the window with the tiling window under the mouse pointer, as a drag does: the two windows trade
-places, and each place keeps its size
+places, and each place keeps its size. With `--keep-size`, it moves the window within its row or column instead
 * `grab-window off`, or releasing the left mouse button, ends the drag, and AeroSpace lays the window out again
 * Grabbing another window ends the drag of the previous one
 
@@ -53,13 +54,19 @@ A program that only resizes the window should pass it: a window can move without
 while it slides back into its tile after the previous drag, and taken for a drag, such a move stops the resize
 from changing the sizes of the neighbors.
 
+--keep-size::
+Every window keeps its size while the grabbed one is dragged, as with xref:aerospace-move.adoc[move]: a move of the
+window over its own row or column takes it to where it fits under the mouse pointer at its own size, instead of
+swapping it with the window under the pointer.
+Over a window of another container, it is swapped with that window, as without the flag.
+
 // end::body[]
 
 // =========================================================== Examples
 include::util/conditional-examples-header.adoc[]
 
-* A program about to resize the window with id 42 runs the first command, and the second once it is done: +
-`aerospace grab-window on --window-id 42 --resize` +
+* A program about to move the window with id 42 runs the first command, and the second once it is done: +
+`aerospace grab-window on --window-id 42 --move --keep-size` +
 `aerospace grab-window off`
 
 // =========================================================== Footer

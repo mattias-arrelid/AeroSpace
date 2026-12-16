@@ -14,6 +14,7 @@ struct GrabWindowCommand: Command {
                     releaseGrabbedWindow() // One grab at a time
                 }
                 grabbedWindowId = window.windowId
+                grabKeepsSize = args.keepSize
                 grabOperation = args.operation
                 return .succ
             case .off:
@@ -28,6 +29,7 @@ struct GrabWindowCommand: Command {
 @MainActor
 private func releaseGrabbedWindow() {
     grabbedWindowId = nil
+    grabKeepsSize = false
     grabOperation = nil
     _ = forgetManipulatedWithMouse()
 }

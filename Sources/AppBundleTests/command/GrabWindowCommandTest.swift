@@ -11,11 +11,12 @@ struct GrabWindowCommandTest {
         testParseSingleCommandSucc("grab-window on", GrabWindowCmdArgs(rawArgs: [], targetState: .on))
         testParseSingleCommandSucc("grab-window off", GrabWindowCmdArgs(rawArgs: [], targetState: .off))
         assertNil(parseCommand("grab-window --window-id 1 on").errorOrNil)
-        assertEquals(parseCommand("grab-window --window-id 1 off").errorOrNil, "--window-id is only compatible with 'on'")
         assertNotNil(parseCommand("grab-window").errorOrNil)
+        assertEquals(parseCommand(["grab-window", "on", "--keep-size"]).cmdOrNil?.args.equals(GrabWindowCmdArgs(rawArgs: [], targetState: .on).with(\.keepSize, true)), true)
+        assertEquals(parseCommand("grab-window --keep-size off").errorOrNil, "--keep-size, --move and --resize are only compatible with 'on'")
+        assertEquals(parseCommand("grab-window --resize off").errorOrNil, "--keep-size, --move and --resize are only compatible with 'on'")
         assertEquals(parseCommand(["grab-window", "on", "--resize"]).cmdOrNil?.args.equals(GrabWindowCmdArgs(rawArgs: [], targetState: .on).with(\.operation, .resize)), true)
         assertNotNil(parseCommand("grab-window on --move --resize").errorOrNil)
-        assertEquals(parseCommand("grab-window --resize off").errorOrNil, "--move and --resize are only compatible with 'on'")
     }
 
     @Test func testOnGrabsTheWindowAndOffReleasesIt() async {

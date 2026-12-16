@@ -63,6 +63,7 @@ enum GlobalObserver {
                 // Releasing the button ends a grab too, so that a grab whose `grab-window off` never comes
                 // (its program quit) doesn't keep the window out of the layout
                 grabbedWindowId = nil
+                grabKeepsSize = false
                 grabOperation = nil
                 try await resetManipulatedWithMouseIfPossible()
                 let mouseLocation = mouseLocation
