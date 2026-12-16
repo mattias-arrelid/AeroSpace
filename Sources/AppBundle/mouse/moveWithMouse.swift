@@ -36,6 +36,15 @@ private func moveWithMouse(_ window: Window) async throws { // todo cover with t
         case .macosFullscreenWindowsContainer, .macosMinimizedWindowsContainer, .macosPopupWindowsContainer, .macosHiddenAppsWindowsContainer:
             return // Unconventional windows can't be moved with mouse
         case .tilingContainer:
+            // A window reports moves it wasn't dragged by: AeroSpace's own layout putting it back in its tile (when it
+            // lands after the next drag has begun), and some apps report one while being resized. Taken for a drag,
+            // such a move forgets the window's tile, and every resize after it is ignored
+            if let tile = window.lastAppliedLayoutPhysicalRect,
+               let rect = try await window.getAxRect(.cancellable),
+               rect.isWhereTheLayoutPutIt(tile)
+            {
+                return
+            }
             moveTilingWindow(window)
         case nil: return
     }
@@ -80,6 +89,14 @@ private func moveTilingWindow(_ window: Window) {
         } else if let swapTarget {
             swapWindows(mruDominant: window, swapTarget)
         }
+    }
+}
+
+extension Rect {
+    /// Whether the window is where the layout put it: a move to here is no drag. Allows for rounding, as the
+    /// resize does
+    func isWhereTheLayoutPutIt(_ tile: Rect) -> Bool {
+        abs(minX - tile.minX) <= 5 && abs(minY - tile.minY) <= 5
     }
 }
 
