@@ -65,6 +65,7 @@ let fullscreen_help_generated = """
     """
 let grab_window_help_generated = """
     USAGE: grab-window [-h|--help] on [--window-id <window-id>] [--move|--resize]
+                                     [--keep-size]
        OR: grab-window [-h|--help] off
     """
 let join_with_help_generated = """

@@ -79,9 +79,49 @@ private func moveTilingWindow(_ window: Window) {
             }
             window.bind(to: parent, adaptiveWeight: WEIGHT_AUTO, index: index)
         } else if let swapTarget {
+            if grabKeepsSize && grabbedWindowId == window.windowId && moveWithinRow(window, pointer: mouseLocation, over: swapTarget) {
+                return
+            }
             swapWindows(mruDominant: window, swapTarget)
         }
     }
+}
+
+/// Moves a window dragged over a window of its own row (or column) within that row, keeping every window's size,
+/// as `move` does: to where its own slot contains the pointer. Returns false where the pointer is over a window
+/// of another container, for the caller to swap the two
+@MainActor
+func moveWithinRow(_ window: Window, pointer: Point, over target: Window) -> Bool {
+    guard let parent = window.parent as? TilingContainer, target.parent === parent, parent.layout == .tiles,
+          let row = parent.lastAppliedLayoutPhysicalRect,
+          let ownIndex = parent.children.firstIndex(where: { $0 === window })
+    else { return false }
+    let orientation = parent.orientation
+    let sizes = parent.children.map { $0.getWeight(orientation) }
+    let offset = pointer.getProjection(orientation) - row.topLeftCorner.getProjection(orientation)
+    if let index = dragTargetIndex(sizes: sizes, draggedIndex: ownIndex, pointer: offset), index != ownIndex {
+        let binding = window.unbindFromParent()
+        window.bind(to: parent, adaptiveWeight: binding.adaptiveWeight, index: index)
+    }
+    return true
+}
+
+/// Where a window dragged within a row goes: the index among the other windows at which its own slot, at its own
+/// size, contains `pointer` (an offset from the row's start). Where several do, the current one wins, else the
+/// nearest; where none does, nil. A slot that has to contain the pointer, rather than "the window under the
+/// pointer", is what keeps a small window from swapping back and forth with a big one
+func dragTargetIndex(sizes: [CGFloat], draggedIndex: Int, pointer: CGFloat) -> Int? {
+    let size = sizes[draggedIndex]
+    var others = sizes
+    others.remove(at: draggedIndex)
+    var start: CGFloat = 0
+    var fits: [Int] = []
+    for index in 0 ... others.count {
+        if pointer >= start && pointer < start + size { fits.append(index) }
+        if index < others.count { start += others[index] }
+    }
+    if fits.contains(draggedIndex) { return draggedIndex }
+    return fits.min { abs($0 - draggedIndex) < abs($1 - draggedIndex) }
 }
 
 @MainActor

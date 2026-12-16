@@ -71,6 +71,7 @@ func setUpWorkspacesForTests() {
 
     global_layoutForNextDetectedWindow = nil
     grabbedWindowId = nil
+    grabKeepsSize = false
     grabOperation = nil
     currentlyManipulatedWithMouseWindowId = nil
 }
