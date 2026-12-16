@@ -1,4 +1,5 @@
 @testable import AppBundle
+import AppKit
 import Common
 import Testing
 
@@ -12,6 +13,12 @@ struct LayoutCommandTest {
         assertNil(parseCommand("layout tiling").errorOrNil)
         assertNil(parseCommand("layout floating tiling").errorOrNil)
         assertNil(parseCommand("layout --window-id 1 horizontal vertical").errorOrNil)
+        assertNil(parseCommand("layout --no-restore-size floating tiling").errorOrNil)
+        testParseCommandFail(
+            "layout --no-restore-size h_tiles v_tiles",
+            msg: "layout command: --no-restore-size requires 'floating' <target-layout>",
+            exitCode: 2,
+        )
 
         testParseCommandFail(
             "layout --root accordion tiling",
@@ -500,5 +507,29 @@ struct LayoutCommandTest {
         let result = await parseCommand("layout --root h_tiles").cmdOrDie.run(.defaultEnv, .emptyStdin)
         assertEquals(result.exitCode.rawValue, 0)
         assertEquals(root.layoutDescription, .h_tiles([.window(1), .window(2)]))
+    }
+
+    @Test func testFloatingRestoresTheLastFloatingSize() async throws {
+        var window: TestWindow!
+        Workspace.get(byName: name).rootTilingContainer.apply {
+            window = TestWindow.new(id: 1, parent: $0)
+        }
+        window.lastFloatingSize = CGSize(width: 300, height: 200)
+
+        try await parseCommand("layout --window-id 1 floating").cmdOrDie.run(.defaultEnv, .emptyStdin)
+        assertEquals(window.parent is FloatingWindowsContainer, true)
+        assertEquals(window.setAxFrameCallsForTest, [CGSize(width: 300, height: 200)])
+    }
+
+    @Test func testFloatingWithNoRestoreSizeKeepsTheSize() async throws {
+        var window: TestWindow!
+        Workspace.get(byName: name).rootTilingContainer.apply {
+            window = TestWindow.new(id: 1, parent: $0)
+        }
+        window.lastFloatingSize = CGSize(width: 300, height: 200)
+
+        try await parseCommand("layout --window-id 1 --no-restore-size floating tiling").cmdOrDie.run(.defaultEnv, .emptyStdin)
+        assertEquals(window.parent is FloatingWindowsContainer, true)
+        assertEquals(window.setAxFrameCallsForTest, [])
     }
 }
