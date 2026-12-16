@@ -68,7 +68,7 @@ let join_with_help_generated = """
     """
 let layout_help_generated = """
     USAGE: layout [-h|--help] [--window-id <window-id>|--workspace <workspace>]
-                  [--root] [--fail-if-noop]
+                  [--root] [--fail-if-noop] [--no-restore-size]
                   (<target-layout>)...
        OR: layout [-h|--help] --for-next-detected-window (tiling|floating)
     """
