@@ -9,6 +9,8 @@ public struct MoveNodeToMonitorCmdArgs: CmdArgs {
             "--wrap-around": trueBoolFlag(\.wrapAround),
 
             "--window-id": windowIdSubArgParser(),
+
+            "--window-id-native": nativeWindowIdSubArgParser(),
             "--focus-follows-window": trueBoolFlag(\.focusFollowsWindow),
             "--fail-if-noop": trueBoolFlag(\.failIfNoop),
         ],

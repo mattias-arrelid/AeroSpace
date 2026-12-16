@@ -9,7 +9,7 @@ include::util/man-attributes.adoc[]
 == Synopsis
 [verse]
 // tag::synopsis[]
-aerospace debug-windows [-h|--help] [--window-id <window-id>]
+aerospace debug-windows [-h|--help] [--window-id <window-id>|--window-id-native <window-id-native>]
 
 // end::synopsis[]
 
@@ -40,6 +40,9 @@ include::util/conditional-options-header.adoc[]
 --window-id <window-id>::
 Print debug information of the specified window right away.
 Usage of this flag disables interactive mode.
+
+--window-id-native <window-id-native>::
+include::./util/window-id-native-flag-desc.adoc[]
 
 // end::body[]
 

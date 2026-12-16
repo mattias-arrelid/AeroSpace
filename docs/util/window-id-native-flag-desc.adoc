@@ -1,0 +1,3 @@
+Like `--window-id`, but takes the macOS window id (`CGWindowID`) of the window: the id other programs know it by,
+`%{window-id-native}` in xref:aerospace-list-windows.adoc[list-windows].
+It differs from `<window-id>` when `experimental-native-tabs` is enabled.
