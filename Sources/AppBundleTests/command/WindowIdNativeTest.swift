@@ -23,6 +23,7 @@ struct WindowIdNativeTest {
             #expect(help.contains("--window-id-native <window-id-native>"), "\(kind.rawValue): \(help)")
         }
         #expect(commandsWithWindowId.contains(.layout))
+        #expect(commandsWithWindowId.contains(.grabWindow))
     }
 
     @Test func testParse() {

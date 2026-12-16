@@ -1,0 +1,77 @@
+= aerospace-grab-window(1)
+include::util/man-attributes.adoc[]
+:manname: aerospace-grab-window
+// tag::purpose[]
+:manpurpose: Treat moves and resizes of a window as a drag with the mouse
+// end::purpose[]
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace grab-window [-h|--help] on [--window-id <window-id>|--window-id-native <window-id-native>]
+                                    [--move|--resize] [--keep-size]
+aerospace grab-window [-h|--help] off
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+AeroSpace lets you drag a window with the mouse: moving a tiling window over another one swaps them, and resizing it
+changes the sizes of its neighbors.
+AeroSpace recognizes such a drag by the left mouse button being held.
+
+`grab-window on` makes AeroSpace treat moves and resizes of the window as such a drag until `grab-window off`, whether
+the mouse button is held or not.
+It is meant for programs that move and resize windows on your behalf, for example with a keyboard modifier held while
+you move the pointer.
+Without it, AeroSpace puts a tiling window back into its place as soon as such a program moves it.
+
+* The window doesn't have to be focused
+* A move swaps the window with the tiling window under the mouse pointer, as a drag does: the two windows trade
+places, and each place keeps its size. With `--keep-size`, it moves the window within its row or column instead
+* `grab-window off`, or releasing the left mouse button, ends the drag, and AeroSpace lays the window out again
+* Grabbing another window ends the drag of the previous one
+
+// =========================================================== Options
+include::util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+--window-id <window-id>::
+include::./util/window-id-flag-desc.adoc[]
+
+--window-id-native <window-id-native>::
+include::./util/window-id-native-flag-desc.adoc[]
+
+--move::
+Only moves of the window count as a drag: AeroSpace ignores its resizes until the grab ends.
+
+--resize::
+Only resizes of the window count as a drag: AeroSpace ignores its moves until the grab ends.
+A program that only resizes the window should pass it: a window can move without being dragged, for example
+while it slides back into its tile after the previous drag, and taken for a drag, such a move stops the resize
+from changing the sizes of the neighbors.
+
+--keep-size::
+Every window keeps its size while the grabbed one is dragged, as with xref:aerospace-move.adoc[move]: a move of the
+window over its own row or column takes it to where it fits under the mouse pointer at its own size, instead of
+swapping it with the window under the pointer.
+Over a window of another container, it is swapped with that window, as without the flag.
+
+// end::body[]
+
+// =========================================================== Examples
+include::util/conditional-examples-header.adoc[]
+
+* A program about to move the window with macOS window id 1234 runs the first command, and the second once it
+is done: +
+`aerospace grab-window on --window-id-native 1234 --keep-size` +
+`aerospace grab-window off`
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]

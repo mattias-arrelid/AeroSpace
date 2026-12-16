@@ -59,6 +59,11 @@ enum GlobalObserver {
             //  resetManipulatedWithMouseIfPossible might call its own refreshSession
             //  The end of the callback calls refreshSession
             Task.startUnstructured { @MainActor in
+                // Releasing the button ends a grab too, so that a grab whose `grab-window off` never comes
+                // (its program quit) doesn't keep the window out of the layout
+                grabbedWindowId = nil
+                grabKeepsSize = false
+                grabOperation = nil
                 try await resetManipulatedWithMouseIfPossible()
                 let mouseLocation = mouseLocation
                 let clickedMonitor = mouseLocation.monitorApproximation

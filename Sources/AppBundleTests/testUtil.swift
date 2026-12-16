@@ -70,6 +70,10 @@ func setUpWorkspacesForTests() {
     TestApp.shared.windows = []
 
     global_layoutForNextDetectedWindow = nil
+    grabbedWindowId = nil
+    grabKeepsSize = false
+    grabOperation = nil
+    currentlyManipulatedWithMouseWindowId = nil
 }
 
 extension ParsedCmd {
