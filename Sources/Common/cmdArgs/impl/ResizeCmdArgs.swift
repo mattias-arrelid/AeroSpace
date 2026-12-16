@@ -6,6 +6,7 @@ public struct ResizeCmdArgs: CmdArgs {
         help: resize_help_generated,
         flags: [
             "--window-id": windowIdSubArgParser(),
+            "--window-id-native": nativeWindowIdSubArgParser(),
         ],
         posArgs: [
             newMandatoryPosArgParser(\.dimension, parseDimension, placeholder: "(smart|smart-opposite|width|height)"),

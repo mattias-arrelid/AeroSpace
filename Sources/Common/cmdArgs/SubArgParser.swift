@@ -3,6 +3,9 @@ typealias SubArgParser<Root, Value> = ArgParser<SubArgParserInput, Root, Value, 
 func windowIdSubArgParser<T: CmdArgs>() -> SubArgParser<T, OpaqueWindowId?> {
     singleValueSubArgParser(\T.windowId, "<window-id>", parseWindowId)
 }
+func nativeWindowIdSubArgParser<T: CmdArgs>() -> SubArgParser<T, UInt32?> {
+    singleValueSubArgParser(\T.nativeWindowId, "<window-id-native>", parseUInt32)
+}
 func workspaceSubArgParser<T: CmdArgs>() -> SubArgParser<T, WorkspaceName?> {
     singleValueSubArgParser(\T.workspaceName, "<workspace>", WorkspaceName.parse)
 }

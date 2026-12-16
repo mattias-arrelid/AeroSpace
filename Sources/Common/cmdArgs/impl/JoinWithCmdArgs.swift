@@ -6,6 +6,7 @@ public struct JoinWithCmdArgs: CmdArgs {
         help: join_with_help_generated,
         flags: [
             "--window-id": windowIdSubArgParser(),
+            "--window-id-native": nativeWindowIdSubArgParser(),
         ],
         posArgs: [newMandatoryPosArgParser(\.direction, parseCardinalDirectionArg, placeholder: CardinalDirection.unionLiteral)],
     )

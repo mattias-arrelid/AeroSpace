@@ -28,6 +28,11 @@ open class Window: TreeNode, Hashable {
         MacApp.allAppsMap[pid]?.opaqueWindowId(of: nativeWindowId).flatMap { get(byId: $0) }
     }
 
+    /// A macOS window id is unique across processes
+    @MainActor static func get(byNativeId nativeWindowId: UInt32) -> Window? {
+        MacApp.allAppsMap.keys.lazy.compactMap { get(byNativeId: nativeWindowId, pid: $0) }.first
+    }
+
     @MainActor
     func closeAxWindow() { die("Not implemented") }
 
