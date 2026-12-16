@@ -17,6 +17,7 @@ func resizedObs(_: AXObserver, ax: AXUIElement, notif: CFString, _: UnsafeMutabl
             scheduleCancellableCompleteRefreshSession(.ax(notif))
             return
         }
+        if grabIgnores(.resize, of: window) { return }
         resizeWithMouseTask?.cancel()
         resizeWithMouseTask = Task.startUnstructured {
             try checkCancellation(.cancellable)
@@ -29,13 +30,21 @@ func resizedObs(_: AXObserver, ax: AXUIElement, notif: CFString, _: UnsafeMutabl
 
 @MainActor
 func resetManipulatedWithMouseIfPossible() async throws {
-    if currentlyManipulatedWithMouseWindowId != nil {
-        currentlyManipulatedWithMouseWindowId = nil
-        for workspace in Workspace.all {
-            workspace.resetResizeWeightBeforeResizeRecursive()
-        }
+    if forgetManipulatedWithMouse() {
         scheduleCancellableCompleteRefreshSession(.resetManipulatedWithMouse, optimisticallyPreLayoutWorkspaces: true)
     }
+}
+
+/// Ends the drag of the window manipulated with mouse, if there is one, without a refresh session.
+/// Returns whether there was one
+@MainActor
+func forgetManipulatedWithMouse() -> Bool {
+    guard currentlyManipulatedWithMouseWindowId != nil else { return false }
+    currentlyManipulatedWithMouseWindowId = nil
+    for workspace in Workspace.all {
+        workspace.resetResizeWeightBeforeResizeRecursive()
+    }
+    return true
 }
 
 private let adaptiveWeightBeforeResizeWithMouseKey = TreeNodeLocal<CGFloat>()
@@ -51,7 +60,7 @@ private func resizeWithMouse(_ window: Window) async throws { // todo cover with
         case .tilingContainer:
             guard let rect = try await window.getAxRect(.cancellable) else { return }
             noAwait {
-                guard isLeftMouseButtonDown else { return } // The mouse was released while we were awaiting. The drag is already finished
+                guard isDragging(window) else { return } // The mouse was released while we were awaiting. The drag is already finished
                 guard let lastAppliedLayoutRect = window.lastAppliedLayoutPhysicalRect else { return }
                 let (lParent, lOwnIndex, _) = window.closestParent(hasInhabitedChildrenInDirection: .left, withLayout: .tiles) ?? (nil, nil, nil)
                 let (dParent, dOwnIndex, _) = window.closestParent(hasInhabitedChildrenInDirection: .down, withLayout: .tiles) ?? (nil, nil, nil)
