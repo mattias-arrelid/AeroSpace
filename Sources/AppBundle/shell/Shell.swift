@@ -99,6 +99,9 @@ extension Shell where T == any Command {
     @MainActor func run(_ env: CmdEnv, _ io: CmdIo) async -> Int32ExitCode {
         switch self {
             case .cmd(let command):
+                guard let command = resolveNativeWindowIdOrReportError(command, io) else {
+                    return .fail
+                }
                 let exitCode = Int32ExitCode(rawValue: await command.run(env, io).rawValue)
                 if command.shouldResetClosedWindowsCache { resetClosedWindowsCache() }
                 await refreshModel_nonCancellable()
@@ -116,6 +119,20 @@ extension Shell where T == any Command {
         let exitCode = await run(env, io)
         return CmdResult(stdout: io.stdout, stderr: io.stderr, exitCode: exitCode)
     }
+}
+
+/// `--window-id-native` names a window by its macOS window id; the command gets the window's `--window-id`, so
+/// that it behaves exactly as if that had been passed
+@MainActor private func resolveNativeWindowIdOrReportError(_ command: any Command, _ io: CmdIo) -> (any Command)? {
+    var args: any CmdArgs = command.args
+    guard let nativeWindowId = args.nativeWindowId else { return command }
+    guard let window = Window.get(byNativeId: nativeWindowId) else {
+        io.err("Invalid <window-id-native> \(nativeWindowId) passed to --window-id-native")
+        return nil
+    }
+    args.nativeWindowId = nil
+    args.windowId = window.windowId
+    return args.toCommand().cmdOrNil.orDie()
 }
 
 @MainActor private func runShellOr(_ commands: [Shell<any Command>], _ env: CmdEnv, _ io: CmdIo) async -> Int32ExitCode {

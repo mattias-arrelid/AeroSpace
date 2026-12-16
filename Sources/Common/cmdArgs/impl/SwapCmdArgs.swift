@@ -8,6 +8,7 @@ public struct SwapCmdArgs: CmdArgs {
             "--swap-focus": trueBoolFlag(\.swapFocus),
             "--wrap-around": trueBoolFlag(\.wrapAround),
             "--window-id": windowIdSubArgParser(),
+            "--window-id-native": nativeWindowIdSubArgParser(),
         ],
         posArgs: [newMandatoryPosArgParser(\.target, parseCardinalOrDfsDirection, placeholder: CardinalOrDfsDirection.unionLiteral)],
     )

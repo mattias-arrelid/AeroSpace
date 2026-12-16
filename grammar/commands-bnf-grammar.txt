@@ -10,7 +10,7 @@ aerospace -h;
 
     balance-sizes [--workspace <workspace>]
 
-    | close [--quit-if-last-window|--window-id <window_id>]...
+    | close [--quit-if-last-window|--window-id <window_id>|--window-id-native <window_id_native>]...
 
     | close-all-windows-but-current [--quit-if-last-window]
 
@@ -19,7 +19,7 @@ aerospace -h;
     | config --all-keys
     | config --config-path
 
-    | debug-windows [--window-id <window_id>]
+    | debug-windows [--window-id <window_id>|--window-id-native <window_id_native>]
 
     | echo [--stderr|--window <window_id>]... --
 
@@ -34,7 +34,7 @@ aerospace -h;
     | flatten-workspace-tree [--workspace <workspace>]
 
     | focus [<focus_direction_flag>]... (left|down|up|right) [<focus_direction_flag>]...
-    | focus --window-id <window_id>
+    | focus (--window-id <window_id>|--window-id-native <window_id_native>)
     | focus --dfs-index <number>
     | focus [<focus_dfs_relative_flag>]... (dfs-next|dfs-prev) [<focus_dfs_relative_flag>]...
 
@@ -44,18 +44,18 @@ aerospace -h;
     | focus-monitor [--wrap-around] (next|prev) [--wrap-around]
     | focus-monitor <monitor_pattern>...
 
-    | fullscreen [--no-outer-gaps|--window-id <window_id>]...
-    | fullscreen [--no-outer-gaps|--fail-if-noop|--window-id <window_id>]... on [--no-outer-gaps|--fail-if-noop|--window-id <window_id>]...
-    | fullscreen [--fail-if-noop|--window-id <window_id>]... off [--fail-if-noop|--window-id <window_id>]...
+    | fullscreen [--no-outer-gaps|--window-id <window_id>|--window-id-native <window_id_native>]...
+    | fullscreen [--no-outer-gaps|--fail-if-noop|--window-id <window_id>|--window-id-native <window_id_native>]... on [--no-outer-gaps|--fail-if-noop|--window-id <window_id>|--window-id-native <window_id_native>]...
+    | fullscreen [--fail-if-noop|--window-id <window_id>|--window-id-native <window_id_native>]... off [--fail-if-noop|--window-id <window_id>|--window-id-native <window_id_native>]...
 
-    | join-with [--window-id <window_id>] (left|down|up|right)
+    | join-with [--window-id <window_id>|--window-id-native <window_id_native>] (left|down|up|right)
 
-    | layout [--window-id <window_id>|--root|--workspace <workspace>|--fail-if-noop]... (<layouts>)... [--window-id <window_id>|--root|--workspace <workspace>|--fail-if-noop]...
+    | layout [--window-id <window_id>|--window-id-native <window_id_native>|--root|--workspace <workspace>|--fail-if-noop]... (<layouts>)... [--window-id <window_id>|--window-id-native <window_id_native>|--root|--workspace <workspace>|--fail-if-noop]...
     | layout (--for-next-detected-window|tiling|floating)...
 
-    | macos-native-fullscreen [--fail-if-noop|--window-id <window_id>]... [on|off] [--fail-if-noop|--window-id <window_id>]...
+    | macos-native-fullscreen [--fail-if-noop|--window-id <window_id>|--window-id-native <window_id_native>]... [on|off] [--fail-if-noop|--window-id <window_id>|--window-id-native <window_id_native>]...
 
-    | macos-native-minimize [--window-id <window_id>]
+    | macos-native-minimize [--window-id <window_id>|--window-id-native <window_id_native>]
 
     | mode <mode_id>
 
@@ -67,7 +67,7 @@ aerospace -h;
     | move-node-to-monitor [<move_node_to_monitor2_flag>]... <monitor_pattern>... [<move_node_to_monitor2_flag>]...
 
     | move-node-to-workspace [--wrap-around|--focus-follows-window|--stdin|--no-stdin]... (next|prev) [--wrap-around|--focus-follows-window|--stdin|--no-stdin]...
-    | move-node-to-workspace [--fail-if-noop|--window-id <window_id>|--focus-follows-window]... <workspace> [--fail-if-noop|--window-id <window_id>|--focus-follows-window]...
+    | move-node-to-workspace [--fail-if-noop|--window-id <window_id>|--window-id-native <window_id_native>|--focus-follows-window]... <workspace> [--fail-if-noop|--window-id <window_id>|--window-id-native <window_id_native>|--focus-follows-window]...
 
     | move-workspace-to-monitor [--wrap-around] (left|down|up|right|next|prev) [--wrap-around]
     | move-workspace-to-monitor [--wrap-around] <monitor_pattern>... [--wrap-around]
@@ -76,14 +76,14 @@ aerospace -h;
 
     | reload-config [--no-gui | --dry-run]...
 
-    | resize [--window-id <window_id>] (smart|smart-opposite|width|height) [+|-]<number> [--window-id <window_id>]
+    | resize [--window-id <window_id>|--window-id-native <window_id_native>] (smart|smart-opposite|width|height) [+|-]<number> [--window-id <window_id>|--window-id-native <window_id_native>]
 
-    | run-callback [--for-every-window|--window-id <window_id>]... on-window-detected [--for-every-window|--window-id <window_id>]...
+    | run-callback [--for-every-window|--window-id <window_id>|--window-id-native <window_id_native>]... on-window-detected [--for-every-window|--window-id <window_id>|--window-id-native <window_id_native>]...
     | run-callback (on-focus-changed|on-focused-monitor-changed)
 
-    | split [--window-id <window_id>] (horizontal|vertical|opposite) [--window-id <window_id>]
+    | split [--window-id <window_id>|--window-id-native <window_id_native>] (horizontal|vertical|opposite) [--window-id <window_id>|--window-id-native <window_id_native>]
 
-    | swap [--swap-focus|--wrap-around|--window-id <window_id>]... (left|down|up|right|dfs-next|dfs-prev) [--swap-focus|--wrap-around|--window-id <window_id>]...
+    | swap [--swap-focus|--wrap-around|--window-id <window_id>|--window-id-native <window_id_native>]... (left|down|up|right|dfs-next|dfs-prev) [--swap-focus|--wrap-around|--window-id <window_id>|--window-id-native <window_id_native>]...
 
     | test <output_format> (=|~=) <output_format>
     | test-not <output_format> (=|~=) <output_format>
@@ -122,6 +122,7 @@ aerospace -h;
     ;
 
 <window_id> ::= {{{ aerospace list-windows --all --format '%{window-id}%{tab}%{app-name} - %{window-title}' }}};
+<window_id_native> ::= {{{ aerospace list-windows --all --format '%{window-id-native}%{tab}%{app-name} - %{window-title}' }}};
 <binding> ::= {{{ aerospace config --get mode --keys | xargs -I{} aerospace config --get mode.{}.binding --keys }}};
 <mode_id> ::= {{{ aerospace config --get mode --keys }}};
 <workspace> ::= {{{ aerospace list-workspaces --monitor all --empty no }}};
@@ -131,12 +132,12 @@ aerospace -h;
 
 <list_workspaces1_flag> ::= --visible [no] | --empty [no] | --format <output_format> | --format <output_format> | --count | --json;
 
-<move_command_flag> ::= --window-id <window_id> | --boundaries <boundary> | --boundaries-action <move_boundaries_action>
+<move_command_flag> ::= --window-id <window_id> | --window-id-native <window_id_native> | --boundaries <boundary> | --boundaries-action <move_boundaries_action>
     | --fail-if-fullscreen | --fail-if-macos-native-fullscreen;
 <move_boundaries_action> ::= stop|fail|create-implicit-container;
 
-<move_node_to_monitor1_flag> ::= --window-id <window_id>|--focus-follows-window|--fail-if-noop|--wrap-around;
-<move_node_to_monitor2_flag> ::= --window-id <window_id>|--focus-follows-window|--fail-if-noop;
+<move_node_to_monitor1_flag> ::= --window-id <window_id>|--window-id-native <window_id_native>|--focus-follows-window|--fail-if-noop|--wrap-around;
+<move_node_to_monitor2_flag> ::= --window-id <window_id>|--window-id-native <window_id_native>|--focus-follows-window|--fail-if-noop;
 
 <focus_direction_flag> ::= --boundaries <boundary>|--boundaries-action <boundaries_action>|--ignore-floating|--wrap-around
     | --fail-if-fullscreen | --fail-if-macos-native-fullscreen;

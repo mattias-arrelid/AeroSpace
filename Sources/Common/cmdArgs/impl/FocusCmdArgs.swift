@@ -7,6 +7,7 @@ public struct FocusCmdArgs: CmdArgs {
         flags: [
             "--ignore-floating": falseBoolFlag(\.floatingAsTiling),
             "--window-id": windowIdSubArgParser(),
+            "--window-id-native": nativeWindowIdSubArgParser(),
             "--dfs-index": singleValueSubArgParser(\.dfsIndex, "<dfs-index>", parseUInt32),
 
             "--boundaries": ArgParser(\.rawBoundaries, upcastArgParserFun(parseBoundaries)),
@@ -61,6 +62,7 @@ public struct FocusCmdArgs: CmdArgs {
 public enum FocusCmdTarget {
     case direction(CardinalDirection)
     case windowId(OpaqueWindowId)
+    case nativeWindowId(UInt32)
     case dfsIndex(UInt32)
     case dfsRelative(DfsNextPrev)
 
@@ -83,6 +85,9 @@ extension FocusCmdArgs {
         if let windowId {
             return .windowId(windowId)
         }
+        if let nativeWindowId {
+            return .nativeWindowId(nativeWindowId)
+        }
         if let dfsIndex {
             return .dfsIndex(dfsIndex)
         }
@@ -102,11 +107,14 @@ func parseFocusCmdArgs(_ args: StrArrSlice) -> ParsedCmd<FocusCmdArgs> {
                 ? .failure("\(raw.boundaries.rawValue) and \(raw.boundariesAction.rawValue) is an invalid combination of values")
                 : .cmd(raw)
         }
-        .filter("Mandatory argument is missing. \(CardinalOrDfsDirection.unionLiteral), --window-id or --dfs-index is required") {
-            $0.cardinalOrDfsDirection != nil || $0.windowId != nil || $0.dfsIndex != nil
+        .filter("Mandatory argument is missing. \(CardinalOrDfsDirection.unionLiteral), --window-id, --window-id-native or --dfs-index is required") {
+            $0.cardinalOrDfsDirection != nil || $0.windowId != nil || $0.nativeWindowId != nil || $0.dfsIndex != nil
         }
         .filter("--window-id is incompatible with other options") {
             $0.windowId == nil || $0 == FocusCmdArgs(rawArgs: args, windowId: $0.windowId.orDie())
+        }
+        .filter("--window-id-native is incompatible with other options") {
+            $0.nativeWindowId == nil || $0 == FocusCmdArgs(rawArgs: args).with(\.nativeWindowId, $0.nativeWindowId)
         }
         .filter("--dfs-index is incompatible with other options") {
             $0.dfsIndex == nil || $0 == FocusCmdArgs(rawArgs: args, dfsIndex: $0.dfsIndex.orDie())
@@ -117,7 +125,7 @@ func parseFocusCmdArgs(_ args: StrArrSlice) -> ParsedCmd<FocusCmdArgs> {
             }
             return switch $0.target {
                 case .direction: true
-                case .dfsIndex, .dfsRelative, .windowId: false
+                case .dfsIndex, .dfsRelative, .windowId, .nativeWindowId: false
             }
         }
         .filter("(dfs-next|dfs-prev) only supports --boundaries workspace") {
