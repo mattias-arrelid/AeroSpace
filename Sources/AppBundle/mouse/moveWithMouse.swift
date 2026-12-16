@@ -17,6 +17,7 @@ func movedObs(_: AXObserver, ax: AXUIElement, notif: CFString, _: UnsafeMutableR
             scheduleCancellableCompleteRefreshSession(.ax(notif))
             return
         }
+        if grabIgnores(.move, of: window) { return }
         moveWithMouseTask?.cancel()
         moveWithMouseTask = Task.startUnstructured {
             try checkCancellation(.cancellable)
@@ -53,7 +54,7 @@ private func moveFloatingWindow(_ window: Window) async throws {
 @MainActor
 private func moveTilingWindow(_ window: Window) {
     noAwait {
-        guard isLeftMouseButtonDown else { return } // The mouse was released while runLightSession was awaiting. The drag is already finished
+        guard isDragging(window) else { return } // The mouse was released while runLightSession was awaiting. The drag is already finished
         currentlyManipulatedWithMouseWindowId = window.windowId
         window.lastAppliedLayoutPhysicalRect = nil
         let mouseLocation = mouseLocation
