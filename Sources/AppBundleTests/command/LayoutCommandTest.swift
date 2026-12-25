@@ -82,7 +82,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testForNextDetectedWindow_doesNotTouchExistingWindows() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         let root = workspace.rootTilingContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
         }
@@ -94,7 +94,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testForNextDetectedWindow_appliesToTheNextDetectedWindow() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         let root = workspace.rootTilingContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
         }
@@ -107,7 +107,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testForNextDetectedWindow_isConsumedOnlyOnce() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         let root = workspace.rootTilingContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
         }
@@ -121,7 +121,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testForNextDetectedWindow_secondInvocationReplacesTheScheduledLayout() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         let root = workspace.rootTilingContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
         }
@@ -136,7 +136,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testForNextDetectedWindow_appliedBeforeAndAfterOnWindowDetectedCallbacks() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         let root = workspace.rootTilingContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
         }
@@ -156,7 +156,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testChangeOrientation() async {
-        let root = Workspace.get(byName: name).rootTilingContainer.apply {
+        let root = Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
             TestWindow.new(id: 2, parent: $0)
         }
@@ -168,7 +168,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testChangeLayoutToAccordion() async {
-        let root = Workspace.get(byName: name).rootTilingContainer.apply {
+        let root = Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
             TestWindow.new(id: 2, parent: $0)
         }
@@ -180,7 +180,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testChangeBothLayoutAndOrientation() async {
-        let root = Workspace.get(byName: name).rootTilingContainer.apply {
+        let root = Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
             TestWindow.new(id: 2, parent: $0)
         }
@@ -192,7 +192,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testToggleBetween_skipsMatching() async {
-        let root = Workspace.get(byName: name).rootTilingContainer.apply {
+        let root = Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
             TestWindow.new(id: 2, parent: $0)
         }
@@ -203,7 +203,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testToggleBetween_allMatch_fails() async {
-        let root = Workspace.get(byName: name).rootTilingContainer.apply {
+        let root = Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
             TestWindow.new(id: 2, parent: $0)
         }
@@ -214,7 +214,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testEmptyWorkspace_changeOrientation() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         assertTrue(workspace.isEffectivelyEmpty)
 
         let result = await parseCommand("layout v_tiles").cmdOrDie
@@ -225,7 +225,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testEmptyWorkspace_changeLayout() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         assertTrue(workspace.isEffectivelyEmpty)
 
         let result = await parseCommand("layout accordion").cmdOrDie
@@ -236,7 +236,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testEmptyWorkspace_alreadyMatches_fails() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         assertTrue(workspace.isEffectivelyEmpty)
 
         let result = await parseCommand("layout h_tiles").cmdOrDie
@@ -247,7 +247,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testEmptyWorkspace_floating_fails() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         let result = await parseCommand("layout floating").cmdOrDie
             .run(.defaultEnv.withWorkspaceName(name), .emptyStdin)
         assertEquals(result.exitCode.rawValue, 2)
@@ -256,7 +256,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testEmptyWorkspace_tiling_fails() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         let result = await parseCommand("layout tiling").cmdOrDie
             .run(.defaultEnv.withWorkspaceName(name), .emptyStdin)
         assertEquals(result.exitCode.rawValue, 0)
@@ -265,7 +265,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testEmptyWorkspace_tiling_failIfNoop() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         let result = await parseCommand("layout tiling --fail-if-noop").cmdOrDie
             .run(.defaultEnv.withWorkspaceName(name), .emptyStdin)
         assertEquals(result.exitCode.rawValue, 2)
@@ -274,7 +274,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testTilingToFloating() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         let root = workspace.rootTilingContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
             TestWindow.new(id: 2, parent: $0)
@@ -287,7 +287,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testFloatingToTiling() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         workspace.floatingWindowsContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
         }
@@ -299,7 +299,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testLayoutTilingOnTiledWindow_isNoop() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         let root = workspace.rootTilingContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
             TestWindow.new(id: 2, parent: $0)
@@ -311,7 +311,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testLayoutFloatingOnFloatingWindow_isNoop() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         workspace.floatingWindowsContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
         }
@@ -322,7 +322,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testChangeTilingLayoutOnFloatingWindow_fails() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         workspace.floatingWindowsContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
         }
@@ -334,7 +334,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testTogglesAcrossFloatingAndTiling() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         workspace.floatingWindowsContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
         }
@@ -349,7 +349,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testRoot_changesRootInsteadOfNestedParent() async {
-        let root = Workspace.get(byName: name).rootTilingContainer.apply {
+        let root = Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             TilingContainer.newVTiles(parent: $0, adaptiveWeight: 1).apply {
                 assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
             }
@@ -368,7 +368,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testRoot_emptyWorkspace_changeLayout() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         assertTrue(workspace.isEffectivelyEmpty)
 
         let result = await parseCommand("layout --root accordion").cmdOrDie
@@ -379,7 +379,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testRoot_floatingFocusedWindow_changesRootTilingContainer() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         workspace.floatingWindowsContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
         }
@@ -391,7 +391,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testRoot_macosFullscreenFocusedWindow_changesRootTilingContainer() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         assertEquals(TestWindow.new(id: 1, parent: workspace.macOsNativeFullscreenWindowsContainer).focusWindow(), true)
 
         // Without --root this would fail with "Can't change layout for macOS minimized, fullscreen…".
@@ -401,7 +401,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testTiling_mruInsideMustBeFlattenedContainer_bindsOutsideOfIt() async {
-        let workspace = Workspace.get(byName: name)
+        let workspace = Workspace.getOrCreate(byName: name)
         var mruWindow: Window!
         let root = workspace.rootTilingContainer.apply {
             TestWindow.new(id: 1, parent: $0)
@@ -422,7 +422,7 @@ struct LayoutCommandTest {
         config.enableNormalizationFlattenContainers = true
 
         var mustBeFlattened: TilingContainer!
-        let root = Workspace.get(byName: name).rootTilingContainer.apply {
+        let root = Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             TestWindow.new(id: 1, parent: $0)
             mustBeFlattened = TilingContainer.newVTiles(parent: $0, adaptiveWeight: 1).apply {
                 TestWindow.new(id: 2, parent: $0).lifeStatus = .dead
@@ -445,10 +445,10 @@ struct LayoutCommandTest {
     }
 
     @Test func testRoot_withWindowIdFlag_targetsThatWindowsWorkspaceRoot() async {
-        let focusedRoot = Workspace.get(byName: "a").rootTilingContainer.apply {
+        let focusedRoot = Workspace.getOrCreate(byName: "a").rootTilingContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
         }
-        let otherRoot = Workspace.get(byName: "b").rootTilingContainer.apply {
+        let otherRoot = Workspace.getOrCreate(byName: "b").rootTilingContainer.apply {
             TestWindow.new(id: 2, parent: $0)
         }
         assertEquals(focusedRoot.layout, .tiles)
@@ -461,10 +461,10 @@ struct LayoutCommandTest {
     }
 
     @Test func testRoot_withWorkspaceFlag_targetsThatWorkspace() async {
-        let focusedRoot = Workspace.get(byName: "a").rootTilingContainer.apply {
+        let focusedRoot = Workspace.getOrCreate(byName: "a").rootTilingContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
         }
-        let otherRoot = Workspace.get(byName: "b").rootTilingContainer.apply {
+        let otherRoot = Workspace.getOrCreate(byName: "b").rootTilingContainer.apply {
             TestWindow.new(id: 2, parent: $0)
         }
         assertEquals(focusedRoot.layout, .tiles)
@@ -477,7 +477,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testRoot_toggleBetween_skipsMatching() async {
-        let root = Workspace.get(byName: name).rootTilingContainer.apply {
+        let root = Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             TilingContainer.newVTiles(parent: $0, adaptiveWeight: 1).apply {
                 assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
             }
@@ -498,7 +498,7 @@ struct LayoutCommandTest {
     }
 
     @Test func testRoot_alreadyMatches_fails() async {
-        let root = Workspace.get(byName: name).rootTilingContainer.apply {
+        let root = Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             assertEquals(TestWindow.new(id: 1, parent: $0).focusWindow(), true)
             TestWindow.new(id: 2, parent: $0)
         }
