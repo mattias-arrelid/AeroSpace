@@ -50,7 +50,7 @@ struct MoveWithMouseTest {
         var window1: Window!
         var window2: Window!
         var window3: Window!
-        let root = Workspace.get(byName: name).rootTilingContainer
+        let root = Workspace.getOrCreate(byName: name).rootTilingContainer
         root.apply {
             window1 = TestWindow.new(id: 1, parent: $0, adaptiveWeight: 300)
             window2 = TestWindow.new(id: 2, parent: $0, adaptiveWeight: 500)
@@ -71,7 +71,7 @@ struct MoveWithMouseTest {
     @Test func testMoveWithinRowLeavesOtherContainersToTheSwap() {
         var window1: Window!
         var window2: Window!
-        let root = Workspace.get(byName: name).rootTilingContainer
+        let root = Workspace.getOrCreate(byName: name).rootTilingContainer
         root.apply {
             window1 = TestWindow.new(id: 1, parent: $0)
             TilingContainer.newVTiles(parent: $0, adaptiveWeight: 1).apply {

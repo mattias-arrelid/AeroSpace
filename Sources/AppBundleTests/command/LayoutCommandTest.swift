@@ -511,7 +511,7 @@ struct LayoutCommandTest {
 
     @Test func testFloatingRestoresTheLastFloatingSize() async throws {
         var window: TestWindow!
-        Workspace.get(byName: name).rootTilingContainer.apply {
+        Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             window = TestWindow.new(id: 1, parent: $0)
         }
         window.lastFloatingSize = CGSize(width: 300, height: 200)
@@ -523,7 +523,7 @@ struct LayoutCommandTest {
 
     @Test func testFloatingWithNoRestoreSizeKeepsTheSize() async throws {
         var window: TestWindow!
-        Workspace.get(byName: name).rootTilingContainer.apply {
+        Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             window = TestWindow.new(id: 1, parent: $0)
         }
         window.lastFloatingSize = CGSize(width: 300, height: 200)

@@ -25,7 +25,7 @@ struct GrabWindowCommandTest {
 
     @Test func testOnGrabsTheWindowAndOffReleasesIt() async {
         var window1: Window!
-        Workspace.get(byName: name).rootTilingContainer.apply {
+        Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             window1 = TestWindow.new(id: 1, parent: $0)
             _ = TestWindow.new(id: 2, parent: $0)
         }
@@ -41,7 +41,7 @@ struct GrabWindowCommandTest {
 
     @Test func testOnGrabsTheFocusedWindowByDefault() async {
         var window2: Window!
-        Workspace.get(byName: name).rootTilingContainer.apply {
+        Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             _ = TestWindow.new(id: 1, parent: $0)
             window2 = TestWindow.new(id: 2, parent: $0)
         }
@@ -69,7 +69,7 @@ struct GrabWindowCommandTest {
     @Test func testAGrabbedWindowIsBeingDragged() async {
         var window1: Window!
         var window2: Window!
-        Workspace.get(byName: name).rootTilingContainer.apply {
+        Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             window1 = TestWindow.new(id: 1, parent: $0)
             window2 = TestWindow.new(id: 2, parent: $0)
         }
@@ -87,7 +87,7 @@ struct GrabWindowCommandTest {
 
     @Test func testGrabbingAnotherWindowReleasesThePrevious() async {
         var window2: Window!
-        Workspace.get(byName: name).rootTilingContainer.apply {
+        Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             _ = TestWindow.new(id: 1, parent: $0)
             window2 = TestWindow.new(id: 2, parent: $0)
         }
@@ -101,7 +101,7 @@ struct GrabWindowCommandTest {
     @Test func testAGrabForResizesIgnoresMoves() async {
         var window1: Window!
         var window2: Window!
-        Workspace.get(byName: name).rootTilingContainer.apply {
+        Workspace.getOrCreate(byName: name).rootTilingContainer.apply {
             window1 = TestWindow.new(id: 1, parent: $0)
             window2 = TestWindow.new(id: 2, parent: $0)
         }
